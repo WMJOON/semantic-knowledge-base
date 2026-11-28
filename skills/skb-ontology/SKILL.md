@@ -5,7 +5,7 @@ description: |
   canonical domain representation is RDF/OWL Turtle. Use for class, property,
   individual, taxonomy, provenance, SHACL, naming, duplicate, and link-integrity work.
 metadata:
-  version: "1.6.0"
+  version: "1.5.1"
 ---
 
 # SKB Ontology
@@ -19,7 +19,7 @@ migration. It defines the canonical layout, vocabulary, naming contract, and gat
 
 ## Active workflow
 
-1. Locate `ontology/semantic/<domain>/*.ttl`.
+1. Locate `ontology/system/semantic/<domain>/*.ttl`.
 2. Edit Turtle directly or use `skb-ontology add` for a managed term/assertion.
 3. Run `skb-ontology validate --target REPO [--domain DOMAIN]`.
 4. Run `skb-graph-reasoning reason --target REPO --domain DOMAIN --apply` (separate skill, OWL 2 RL)
@@ -96,6 +96,9 @@ not part of normal ontology authoring.
   ([N4]) instead of lowerCamelCase ([N3] now applies to individuals only), duplicate-label checks ([D1]) ignore concepts that
   share a label with another concept, reified assertions accept `prov:wasDerivedFrom` ([P1]), and a cyclic `skos:broader`
   hierarchy is reported ([H1]).
+  A `skos:ConceptScheme` listed in `skb:declaresTerm` is a valid registry term and is checked like other terms
+  ([C3]–[C7]); declaring it is optional, so a scheme left undeclared does not fail ([C1]) and existing term-batch files keep
+  validating. Concepts of a KB that is not migrated may use class-style (UpperCamelCase) names without failing [N4].
 - `references/domains/source-agents/`: vocabulary, ontology, SHACL shapes and SPARQL queries for source observation
   (mentions, accounts, document types, publisher credibility and document diligence as separate trust factors).
 
