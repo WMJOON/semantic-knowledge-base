@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.10.0 (2026-11-29) — 개념 체계(`skos:ConceptScheme`)를 등록 용어로 요구하고 이행 도구를 더함
+
+### Changed
+
+- **`skb-ontology` v1.7.0 (`scripts/ttl_validate.py`)**: `skos:ConceptScheme` 도 `skb:declaresTerm` 으로 등록해야 한다(`[C1]`). 등록한 체계는 다른 용어처럼 `[C3]`~`[C7]`(라벨·식별자·출처·상태)을 검사한다. v1.9.2 까지는 선언이 선택이었다. **선언 없는 체계를 가진 기존 TTL 은 이 버전에서 `[C1]` 로 실패하므로 아래 도구로 이행한다.**
+- `skills/skb-ontology/references/domains/source-agents` 팩의 개념 체계 6개를 선언했다.
+
+### Added
+
+- **`scripts/declare_concept_schemes.py`**: 선언 없는 개념 체계에 `skb:declaresTerm` 선언을 덧붙이는 이행 도구. 기본은 점검만 하고 `--apply` 로 파일 끝에 전체 IRI 블록을 덧붙인다(파일을 다시 직렬화하지 않는다). 체계의 라벨·식별자(`concept-scheme:` + 로컬 이름, 겹치면 IRI 해시)·출처(속한 개념의 출처 IRI, 없으면 하위 개념, 그래도 없으면 연관 개념; 마지막 단계는 근거가 약해 표시한다)·상태(개념들의 최빈값, 없으면 `draft`)를 채운다. 출처를 못 찾는 체계가 있으면 그 파일은 건드리지 않고 보고한다. 시험 8건.
+- 시험: 개념 체계 선언 수락·미선언 거부·불완전 선언 검사(`test_skos_migration.py`).
+
 ## v1.9.3 (2026-11-29) — v1.9.2 가 되돌린 `skb-ontology` 스킬 문서의 버전·경로를 복원
 
 ### Fixed

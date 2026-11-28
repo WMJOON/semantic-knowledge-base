@@ -13,6 +13,7 @@ class MigrationTests(unittest.TestCase):
         self.g = Graph()
         self.g.add((EX.registry, RDF.type, OWL.Ontology))
         self.g.add((EX.scheme, RDF.type, SKOS.ConceptScheme))
+        self.declare_scheme(EX.scheme)
 
     def term(self, name, label='agent'):
         t=EX[name]
@@ -30,28 +31,28 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual([],audit(self.g))
 
     def declare_scheme(self, scheme, name='scheme'):
+        """개념 체계는 등록 용어다: 라벨·식별자·출처·상태를 갖고 skb:declaresTerm 으로 등록한다(C1~C7)."""
         for p, o in [(RDFS.label, Literal('Scheme ' + name, lang='en')), (DCTERMS.identifier, Literal('concept-scheme:' + name)),
                      (PROV.hadPrimarySource, EX.source), (SKB.status, Literal('draft'))]:
             self.g.add((scheme, p, o))
         self.g.add((EX.registry, SKB.declaresTerm, scheme))
 
-    def test_declared_concept_scheme_is_accepted_as_registry_term(self):
-        # 선언한 개념 체계가 C2/C6("지원하지 않는 유형")으로 거부되던 문제.
+    def test_declared_concept_scheme_is_accepted(self):
         self.term('technology-agent')
-        self.declare_scheme(EX.scheme)
         self.assertEqual([], audit(self.g))
 
+    def test_undeclared_concept_scheme_is_rejected(self):
+        self.g.remove((EX.registry, SKB.declaresTerm, EX.scheme))
+        self.term('technology-agent')
+        self.assertTrue(any('[C1]' in f and str(EX.scheme) in f for f in audit(self.g)))
+
     def test_incomplete_declared_scheme_is_still_checked(self):
-        self.g.add((EX.registry, SKB.declaresTerm, EX.scheme))   # 라벨·식별자·출처·상태 없이 선언
+        for p in (RDFS.label, DCTERMS.identifier):
+            self.g.remove((EX.scheme, p, None))
         self.term('technology-agent')
         failures = audit(self.g)
         self.assertTrue(any('[C3]' in f and str(EX.scheme) in f for f in failures))
         self.assertTrue(any('[C4]' in f and str(EX.scheme) in f for f in failures))
-
-    def test_undeclared_concept_scheme_stays_allowed(self):
-        # 선언 없이 체계를 둔 기존 KB(용어 배치 파일)는 새로 실패하지 않는다.
-        self.term('technology-agent')
-        self.assertEqual([], audit(self.g))
 
     def test_same_language_preferred_label_rejected(self):
         a=self.term('technology-agent')

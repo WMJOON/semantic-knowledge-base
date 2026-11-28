@@ -10,7 +10,13 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 <urn:skb:registry:source-agents/vocabulary> a owl:Ontology ;
-    skb:declaresTerm <https://skb.dev/ontology/source-agents/concept#identity-method-bidirectional-link>,
+    skb:declaresTerm <https://skb.dev/ontology/source-agents/concept-scheme/source-types>,
+        <https://skb.dev/ontology/source-agents/concept-scheme/trust-factors>,
+        <https://skb.dev/ontology/source-agents/concept-scheme/source-agent-roles>,
+        <https://skb.dev/ontology/source-agents/concept-scheme/trust-levels>,
+        <https://skb.dev/ontology/source-agents/concept-scheme/identity-methods>,
+        <https://skb.dev/ontology/source-agents/concept-scheme/publisher-kinds>,
+        <https://skb.dev/ontology/source-agents/concept#identity-method-bidirectional-link>,
         <https://skb.dev/ontology/source-agents/concept#identity-method-org-official-listing>,
         <https://skb.dev/ontology/source-agents/concept#identity-method-platform-verified>,
         <https://skb.dev/ontology/source-agents/concept#identity-method-self-declared-bio>,
@@ -173,7 +179,11 @@
     skb:status "draft" .
 
 <https://skb.dev/ontology/source-agents/concept-scheme/source-types> a skos:ConceptScheme ;
-    skos:prefLabel "문서 유형"@ko .
+    rdfs:label "Source Types"@en ;
+    dcterms:identifier "concept-scheme:source-types" ;
+    skos:prefLabel "문서 유형"@ko ;
+    prov:hadPrimarySource <https://skb.dev/ontology/source-agents/proposal/2026-10-06-source-agents-port> ;
+    skb:status "draft" .
 
 <https://skb.dev/ontology/source-agents/concept#identity-method-strength-medium> a skos:Concept ;
     rdfs:label "Medium Identity Evidence"@en ;
@@ -207,13 +217,25 @@
     skb:status "draft" .
 
 <https://skb.dev/ontology/source-agents/concept-scheme/trust-factors> a skos:ConceptScheme ;
-    skos:prefLabel "신뢰 요인"@ko .
+    rdfs:label "Trust Factors"@en ;
+    dcterms:identifier "concept-scheme:trust-factors" ;
+    skos:prefLabel "신뢰 요인"@ko ;
+    prov:hadPrimarySource <https://skb.dev/ontology/source-agents/proposal/2026-10-06-source-agents-port> ;
+    skb:status "draft" .
 
 <https://skb.dev/ontology/source-agents/concept-scheme/source-agent-roles> a skos:ConceptScheme ;
-    skos:prefLabel "출처 에이전트 역할"@ko .
+    rdfs:label "Source Agent Roles"@en ;
+    dcterms:identifier "concept-scheme:source-agent-roles" ;
+    skos:prefLabel "출처 에이전트 역할"@ko ;
+    prov:hadPrimarySource <https://skb.dev/ontology/source-agents/proposal/2026-10-06-source-agents-port> ;
+    skb:status "draft" .
 
 <https://skb.dev/ontology/source-agents/concept-scheme/trust-levels> a skos:ConceptScheme ;
-    skos:prefLabel "신뢰 수준"@ko .
+    rdfs:label "Trust Levels"@en ;
+    dcterms:identifier "concept-scheme:trust-levels" ;
+    skos:prefLabel "신뢰 수준"@ko ;
+    prov:hadPrimarySource <https://skb.dev/ontology/source-agents/proposal/2026-10-06-source-agents-port> ;
+    skb:status "draft" .
 
 <https://skb.dev/ontology/source-agents/concept#identity-method-strength-strong> a skos:Concept ;
     rdfs:label "Strong Identity Evidence"@en ;
@@ -226,12 +248,20 @@
     skb:status "draft" .
 
 <https://skb.dev/ontology/source-agents/concept-scheme/identity-methods> a skos:ConceptScheme ;
-    skos:prefLabel "정체성 근거 방법"@ko .
+    rdfs:label "Identity Methods"@en ;
+    dcterms:identifier "concept-scheme:identity-methods" ;
+    skos:prefLabel "정체성 근거 방법"@ko ;
+    prov:hadPrimarySource <https://skb.dev/ontology/source-agents/proposal/2026-10-06-source-agents-port> ;
+    skb:status "draft" .
 
 <https://skb.dev/ontology/source-agents/proposal/2026-10-06-source-agents-port> a prov:Entity .
 
 <https://skb.dev/ontology/source-agents/concept-scheme/publisher-kinds> a skos:ConceptScheme ;
-    skos:prefLabel "발행기관 유형"@ko .
+    rdfs:label "Publisher Kinds"@en ;
+    dcterms:identifier "concept-scheme:publisher-kinds" ;
+    skos:prefLabel "발행기관 유형"@ko ;
+    prov:hadPrimarySource <https://skb.dev/ontology/source-agents/proposal/2026-10-06-source-agents-port> ;
+    skb:status "draft" .
 
 <https://skb.dev/ontology/source-agents/concept#publisher-kind-repository> a skos:Concept ;
     rdfs:label "Publisher Kind Repository"@en ;
