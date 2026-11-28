@@ -5,7 +5,7 @@ description: |
   canonical domain representation is RDF/OWL Turtle. Use for class, property,
   individual, taxonomy, provenance, SHACL, naming, duplicate, and link-integrity work.
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # SKB Ontology
@@ -98,8 +98,9 @@ not part of normal ontology authoring.
   hierarchy is reported ([H1]).
   A `skos:ConceptScheme` is a registry term: it must be listed in `skb:declaresTerm` ([C1]) and carries one `rdfs:label`,
   one `dcterms:identifier`, an IRI `prov:hadPrimarySource` and one `skb:status` like other terms ([C3]–[C7]). To add the
-  declaration to existing TTL, run `scripts/declare_concept_schemes.py PATH...` (check only) and then with `--apply`; it appends
-  a block with full IRIs and does not reformat the file. Concepts of a KB that is not migrated may use class-style
+  declaration to existing TTL, run `scripts/declare_concept_schemes.py PATH... --domains` (check only) and then with `--apply`; a directory is one
+  domain (`--domains`: each subdirectory of PATH, e.g. `ontology/semantic`), because validation merges its files, so a scheme
+  is declared once per domain. It appends a block with full IRIs and does not reformat the file. Concepts of a KB that is not migrated may use class-style
   (UpperCamelCase) names without failing [N4].
 - `references/domains/source-agents/`: vocabulary, ontology, SHACL shapes and SPARQL queries for source observation
   (mentions, accounts, document types, publisher credibility and document diligence as separate trust factors).
