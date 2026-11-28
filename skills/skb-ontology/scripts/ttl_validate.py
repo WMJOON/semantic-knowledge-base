@@ -25,6 +25,7 @@ TERM_TYPES = (
     OWL.AnnotationProperty,
     OWL.NamedIndividual,
     SKOS.Concept,
+    SKOS.ConceptScheme,
 )
 SKOS_LINKS = {
     SKOS.related,
@@ -51,13 +52,6 @@ def audit(graph: Graph) -> list[str]:
         for term in graph.subjects(RDF.type, kind):
             if isinstance(term, URIRef) and not is_standard(term):
                 typed[term].add(kind)
-    # 개념 체계(skos:ConceptScheme)는 선언(skb:declaresTerm)하면 등록 대상으로 인정한다. 선언을 요구하지는 않는다:
-    # 이행하지 않았거나 선언 없이 체계를 둔 기존 KB 의 용어 배치 파일을 새로 실패시키지 않기 위해서다.
-    # (선언하지 않으면 C2 "지원하지 않는 RDF 유형" 으로 잘못 거부되던 문제를 고친다.)
-    for scheme in graph.subjects(RDF.type, SKOS.ConceptScheme):
-        if isinstance(scheme, URIRef) and not is_standard(scheme) and scheme in declared:
-            typed[scheme].add(SKOS.ConceptScheme)
-
     if not ontologies:
         failures.append("[C0] owl:Ontology declaration missing")
     for term in sorted(set(typed) - declared, key=str):
