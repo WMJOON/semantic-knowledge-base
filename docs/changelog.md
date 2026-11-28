@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.9.3 (2026-11-29) — v1.9.2 가 되돌린 `skb-ontology` 스킬 문서의 버전·경로를 복원
+
+### Fixed
+
+- v1.9.2 의 승격 과정에서 `skills/skb-ontology/SKILL.md` 가 오래된 개발본 기준으로 들어가, 버전 `1.6.0` 이 `1.5.1` 로 내려가고 `ontology/semantic/<domain>/*.ttl` 경로 안내가 `ontology/system/semantic/...` 로 되돌려졌다. v1.9.1 의 문서를 기준으로 복원하고 v1.9.2 의 개념 체계 설명 문단을 더한 뒤 버전을 `1.6.1` 로 올린다. 검증기·시험·그 밖의 파일은 v1.9.2 와 같다.
+
 ## v1.9.2 (2026-11-29) — 선언한 개념 체계(`skos:ConceptScheme`)를 등록 용어로 인정
 
 ### Fixed
