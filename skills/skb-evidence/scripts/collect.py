@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import hashlib
+import time as _time
+import random as _random
 import json
 import os
 import re
@@ -55,7 +57,7 @@ def _detect_binary_doc(content_type: str, raw: bytes, uri: str = "") -> str | No
 # ---------------------------------------------------------------------------
 
 def _slug_from_uri(uri: str) -> str:
-    """Derive deterministic slug from URI (max 40 chars, unique per URI).
+    """Derive slug from URI plus a millisecond+random suffix (not deterministic; see below) (max 40 chars, unique per URI).
 
     Non-ASCII path segments (한글 법령명 등) collapse to a single '_' under the
     alnum-only filter below, so two URIs differing only in a Korean segment
@@ -83,8 +85,11 @@ def _slug_from_uri(uri: str) -> str:
     # Keep only alnum and underscore
     slug = re.sub(r'[^a-z0-9]+', '_', raw)
     slug = slug.strip('_')
-    uri_hash = hashlib.sha256(uri.encode("utf-8")).hexdigest()[:8]
-    return (slug[:31] or "source") + "_" + uri_hash
+    # 접미사는 밀리초(hex)+랜덤 3자리(hex)다(2026-11-23 사용자 지시). URL 해시는 같은 URL을 다시 적재할 때
+    # 같은 ID로 기존 원문·청크를 덮어썼다. 새 적재는 항상 새 ID를 받아 덮어쓰지 않는다.
+    ms = int(_time.time() * 1000)
+    suffix = f"{ms:x}{_random.randrange(0x1000):03x}"
+    return (slug[:31] or "source") + "_" + suffix
 
 
 # ---------------------------------------------------------------------------

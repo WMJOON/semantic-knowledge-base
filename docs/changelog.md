@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.9.1 (2026-11-29) — seed ID 가 재적재 때 덮어쓰이지 않게, 독립 실행 시험의 경로 정정
+
+### Changed
+
+- **`skb-evidence` v1.2.8 (`scripts/collect.py`)**: slug 접미사를 URL 해시(결정적)에서 밀리초(hex)+랜덤 3자리(hex)로 바꿨다(2026-11-23 사용자 지시). 같은 URL 을 다시 적재하면 새 seed ID 를 받아, 같은 ID 로 기존 원문·청크를 덮어쓰던 문제가 없어진다. 같은 문서의 적재본은 `source_revision` 과 `retrieval` 로 구분한다.
+
+### Fixed
+
+- **`tests/test_standalone_skb.py`**: v1.9.0 의 정본 경로 통일(`ontology/semantic/`)을 따르지 않아 실패하던 `test_graph_reasoning_reason_apply_and_status` 가 `ontology/semantic/demo/demo.inferred.ttl` 을 기대하도록 고쳤다. 공개 CI(`pytest`) 전체가 다시 통과한다.
+
 ## v1.9.0 (2026-10-25) — 온톨로지 정본 경로를 `ontology/semantic/`으로 통일, `system/` 단계 제거
 
 ### Changed

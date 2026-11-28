@@ -36,7 +36,7 @@ description: |
   현재 accepted 인 MentionIdentification 만 identifications.ttl 로 투영한다(도구가 accepted 를 만드는 경로 없음). 카탈로그의
   authorshipState 는 저자 언급 수·accepted 해소 수에서 계산되고(authorMentionCount/authorResolvedCount), catalog-validate 가 재계산 일치를 게이트한다.
 metadata:
-  version: "1.2.7"
+  version: "1.2.8"
 ---
 
 # skb-evidence (v1.2.6)
@@ -70,6 +70,8 @@ evidence seed를 생산하는 Fat Skill.
 | CLI — catalog | `scripts/skb-evidence catalog --target REPO [--base IRI] [--publishers FILE] [--enricher legal-kr] [--apply]` (rdflib 필요). `--publishers` 는 저장소가 소유하는 발행자 규칙(배포처 `publisher`와 원 발행처 `issuer` 분리), `--enricher` 는 도메인 확장 어휘(`ecl:`)와 청크 `locators` 를 켠다 |
 | CLI — register | `scripts/skb-evidence register --target REPO [--base IRI] [--source URL ...] [--apply \| --check]` (rdflib, pyshacl 필요). `--source` 없이 돌리면 원문이 있는 모든 문서가 대상이다 |
 | CLI — identity | `scripts/skb-evidence identity propose\|apply\|check --target REPO [--apply]` (rdflib, pyshacl 필요) |
+
+**seed ID 접미사 (v1.2.8)**: slug 뒤 접미사는 URL 해시가 아니라 밀리초(hex)+랜덤 3자리(hex)다. 같은 URL 을 다시 적재하면 새 ID 를 받아 기존 원문·청크를 덮어쓰지 않는다. 같은 문서의 여러 적재본은 `source_revision`(고정 URL)과 `retrieval` 로 구분한다.
 | CLI — catalog-validate | `scripts/skb-evidence catalog-validate --target REPO` (rdflib, pyshacl 필요) |
 | CLI — graphify ETL | `scripts/graphify_to_skb.py graph.json [--output-dir OUT] [--sigma 2.0]` |
 | Harness | `harness/run.sh --skill skb-evidence --tier L0 --mode validate-only --target REPO` |

@@ -81,7 +81,7 @@ def test_graph_reasoning_reason_apply_and_status(sandbox):
     kb = sandbox["kb"]
     r = run(sandbox, cli, "reason", "--target", kb, "--domain", "demo", "--apply")
     assert r.returncode == 0, r.stderr
-    assert (kb / "ontology/system/semantic/demo/demo.inferred.ttl").exists()
+    assert (kb / "ontology/semantic/demo/demo.inferred.ttl").exists()
     assert run(sandbox, cli, "status", "--target", kb, "--domain", "demo").returncode == 0
     assert run(sandbox, cli, "check", "--target", kb).returncode == 0
 
