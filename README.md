@@ -1,4 +1,4 @@
-# SKB — Semantic Knowledge Base (v1.8)
+# SKB — Semantic Knowledge Base (v1.10)
 
 SKB는 에이전트가 읽고 쓸 수 있는 **지식 베이스 스킬 팩**이다. 온톨로지 도메인 데이터의 정본은 TTL만 쓴다. 용어, 관계, 인스턴스, 공리, 레지스트리 소속, 출처는 모두 `ontology/semantic/**/*.ttl`에 둔다.
 
@@ -6,23 +6,21 @@ SKB는 에이전트가 읽고 쓸 수 있는 **지식 베이스 스킬 팩**이�
 
 ## 현재 버전 업데이트
 
-### v1.8 (2026-10-09) — 저장소 루트를 줄이고, `skb init`을 스킬 하나만으로 실행
+### v1.10 (2026-11-29) — 개념 체계(`skos:ConceptScheme`)를 등록 용어로 요구한다
 
-**1. 저장소 루트에는 지식 베이스 인스턴스가 없다.**
-루트는 `docs/`, `skills/`, `tests/`, `.github/`, `install.sh`, `requirements.txt`, `README.md`, `LICENSE`만 가진다. 루트의 `agent-context/`, `archive/`, `record-archive/`, `canonical_root_hub.yaml`은 제거됐다. 이 파일들은 `skb init`이 대상 저장소에 만든다.
+**1. 개념 체계는 `skb:declaresTerm`으로 선언해야 한다.**
+검증기(`ttl_validate`)는 `skos:ConceptScheme`도 등록 용어로 보고 `[C1]`로 요구한다. 선언한 체계는 라벨·식별자·출처·상태를 다른 용어와 같은 규칙(`[C3]`~`[C7]`)으로 검사한다.
 
-**2. 템플릿은 스킬 안으로 옮겼다.**
-`skills/skb-repository-setup/assets/templates/`에 있다. `skb init`은 저장소 루트에 의존하지 않으므로, `skb-repository-setup`만 설치해도 동작한다.
+**2. 기존 TTL은 이행 도구로 옮긴다.** `skb-ontology/scripts/declare_concept_schemes.py PATH... --domains`로 점검하고 `--apply`로 적용한다. 검증과 같은 단위인 도메인마다 체계를 한 번만 선언한다. 출처를 찾지 못하는 체계가 있으면 그 파일은 건드리지 않고 보고한다.
 
-**업그레이드**: 루트의 `agent-context/`, `record-archive/`, `canonical_root_hub.yaml`을 직접 읽던 도구는 `skb init`이 만든 대상 저장소를 기준으로 바꿔야 한다. 스킬 CLI와 계약은 바뀌지 않았다.
-
-**3. 스킬 단위 변경 (v1.8 이후 승격분)**
-- `skb-semantic-search` **v0.4.0**: TBox(클래스·속성) 색인, 벡터와 키워드 하이브리드 검색, 정확 일치 우선 순위, `expand`(domain·range·상하위 확장), 자주 묻는 SPARQL 템플릿(`sparql-search`, `sparql-run`), `eval` 평가 명령. 상세는 [changelog](docs/changelog.md)의 Unreleased 항목에 있다.
+**업그레이드**: 선언 없이 체계를 둔 TTL은 `[C1]`로 실패한다. 이행 도구로 옮긴 뒤 `validate`를 다시 돌린다. 패치별 상세는 [docs/changelog.md](docs/changelog.md)의 v1.10.1, v1.10.0 항목에 있다.
 
 ### 이전 마이너 버전
 
 | 버전 | 날짜 | 한 줄 요약 |
 |---|---|---|
+| v1.9 | 2026-10-25 | 정본 TTL 경로를 `ontology/semantic/`으로 통일하고 `system/` 단계를 없앰. 이전 배치 KB를 옮기는 마이그레이션 도구 추가 |
+| v1.8 | 2026-10-09 | 저장소 루트를 줄이고, `skb init`을 스킬 하나만으로 실행. 템플릿은 `skb-repository-setup` 안으로 이동 |
 | v1.7 | 2026-10-09 | `identity propose`에 발행 주체 후보 추가, `source-agents` 팩에 발행 주체 분류 추가 |
 
 각 버전의 변경 내용, 업그레이드 방법, 알려진 한계는 [docs/changelog.md](docs/changelog.md)에 있다.
