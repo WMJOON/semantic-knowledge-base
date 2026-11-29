@@ -69,13 +69,13 @@ flowchart LR
 
 | 스킬 | 버전 | 역할 |
 |---|---|---|
-| `skb-orchestration` | 1.0.1 | 의도 라우팅, 거버넌스, 사람 승인 게이트 |
-| `skb-repository-setup` | 1.2.1 | TTL 전용 지식 베이스 구조 부트스트랩 (`--layout b1\|legacy`) |
-| `skb-evidence` | 1.2.6 | 원천 수집, 변환, 중복 제거, 증거 카탈로그, 인용 검증, 주체 식별 검토 |
-| `skb-ontology` | 1.5.0 | Turtle 그래프의 추가, 조회, 검증, 고아 개체와 통계 |
-| `skb-graph-reasoning` | 0.2.0 | OWL 2 RL 추론, 일관성 검사, 폐포 위의 SPARQL |
-| `skb-semantic-search` | 0.4.0 | SKOS 개념, TBox 클래스·속성, 증거 청크의 의미 검색과 SPARQL 템플릿 |
-| `skb-record-archive` | 1.0.0 | 온톨로지 밖의 운영 기록 관리 (SQLite, 이벤트, 스냅샷) |
+| `skb-orchestration` | 1.0.2 | 의도 라우팅, 거버넌스, 사람 승인 게이트 |
+| `skb-repository-setup` | 1.3.0 | TTL 전용 지식 베이스 구조 부트스트랩 (`--layout b1\|legacy`) |
+| `skb-evidence` | 1.2.8 | 원천 수집, 변환, 중복 제거, 증거 카탈로그, 인용 검증, 주체 식별 검토 |
+| `skb-ontology` | 1.7.1 | Turtle 그래프의 추가, 조회, 검증, 고아 개체와 통계 |
+| `skb-graph-reasoning` | 0.3.0 | OWL 2 RL 추론, 일관성 검사, 폐포 위의 SPARQL |
+| `skb-semantic-search` | 0.5.0 | SKOS 개념, TBox 클래스·속성, 증거 청크의 의미 검색과 SPARQL 템플릿 |
+| `skb-record-archive` | 1.0.1 | 온톨로지 밖의 운영 기록 관리 (SQLite, 이벤트, 스냅샷) |
 | `skb-explain` | 1.1.0 | 기록과 온톨로지 의미를 사람이 읽는 Markdown으로 투영 |
 | `skb-harness` | 1.1.1 | 런타임 측정과 검증 계층 (L0~L3) |
 
